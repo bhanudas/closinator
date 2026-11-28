@@ -271,7 +271,8 @@ public class util_closer_TestDataFactory {
      */
     public static User createTestUser(String profileName) {
         Profile p = [SELECT Id FROM Profile WHERE Name = :profileName LIMIT 1];
-        String uniqueId = String.valueOf(Math.abs(Crypto.getRandomInteger()));
+        // Padded to 10 digits: the substring calls below need at least 6.
+        String uniqueId = String.valueOf(Math.abs(Crypto.getRandomInteger())).leftPad(10, '0');
         
         return new User(
             FirstName = 'Test',
